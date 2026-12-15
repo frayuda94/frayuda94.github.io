@@ -2,76 +2,775 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gara Studio — Casual Mobile Games</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gara Studio — Cozy &amp; Tactile Mobile Puzzle Games</title>
+  <meta name="description" content="Play free, relaxing, 60 FPS casual mobile puzzle games by Gara Studio: Orbit Pop!, Mosaic Flow!, and Sushi Pop! Merge on Google Play." />
+  <meta name="theme-color" content="#120C2B" />
+
+  <!-- Open Graph / Social Share Preview (Instagram, WhatsApp, Discord, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://frayuda94.github.io/" />
+  <meta property="og:title" content="Gara Studio — Cozy & Tactile Mobile Puzzle Games" />
+  <meta property="og:description" content="Discover Orbit Pop!, Mosaic Flow!, and Sushi Pop! Merge — free offline-friendly puzzle games on Google Play!" />
+  <meta property="og:image" content="https://frayuda94.github.io/assets/orbit_feature.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="assets/orbit_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
+    :root {
+      --bg-deep: #0e0921;
+      --bg-card: rgba(28, 20, 56, 0.78);
+      --border-soft: rgba(196, 174, 255, 0.18);
+      --border-glow: rgba(255, 224, 130, 0.42);
+      --ink: #ffffff;
+      --muted: #c8bfe8;
+      --gold: #ffe57f;
+      --pink: #ff5ea8;
+      --mint: #38d989;
+      --sky: #5cc4ff;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f8fafc;
-      color: #1e293b;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--ink);
       line-height: 1.6;
-      padding: 40px 20px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(168, 72, 245, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(255, 94, 168, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 50% 62%, rgba(56, 217, 137, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 82% 88%, rgba(255, 198, 70, 0.16) 0%, transparent 42%);
+      background-attachment: fixed;
     }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 36px; }
-    h1 { font-size: 2.2rem; color: #0f172a; margin-bottom: 8px; }
-    p.sub { color: #64748b; font-size: 1.05rem; }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 18px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: 0.01em;
     }
-    .card h2 { font-size: 1.35rem; margin-bottom: 6px; color: #0f172a; }
-    .card p { color: #475569; margin-bottom: 14px; }
-    .btn {
-      display: inline-block;
-      background: #1e293b;
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 18px 64px;
+    }
+
+    /* --- HERO / LINK-IN-BIO HEADER --- */
+    .hero {
+      text-align: center;
+      margin-bottom: 34px;
+      position: relative;
+    }
+
+    .studio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 229, 127, 0.14);
+      border: 1px solid rgba(255, 229, 127, 0.36);
+      color: var(--gold);
+      font-size: clamp(0.68rem, 2.8vw, 0.82rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      max-width: 100%;
+    }
+
+    .studio-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 10px var(--mint);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      background: linear-gradient(135deg, #fff8d6 0%, #ffe066 42%, #ff85c8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 8px 24px rgba(255, 94, 168, 0.25));
+    }
+
+    .hero p.tagline {
+      max-width: 560px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: clamp(0.98rem, 2.6vw, 1.12rem);
+    }
+
+    /* Quick Jump Pills */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-soft);
       color: #ffffff;
       text-decoration: none;
-      padding: 10px 18px;
-      border-radius: 10px;
+      font-size: 0.9rem;
       font-weight: 600;
-      font-size: 0.95rem;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
-    .btn:hover { background: #334155; }
+
+    .quick-pill img {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      object-fit: cover;
+    }
+
+    .quick-pill:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--border-glow);
+    }
+
+    /* Studio Highlights Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+    }
+
+    .stat-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* --- GAME SHOWCASE CARDS --- */
+    .games-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(4, 2, 16, 0.55);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .game-card:hover {
+      border-color: var(--border-glow);
+    }
+
+    .game-banner-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1024 / 500;
+      overflow: hidden;
+      background: #140e2d;
+    }
+
+    .game-banner {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .game-card:hover .game-banner {
+      transform: scale(1.03);
+    }
+
+    .game-banner-fade {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 55%;
+      background: linear-gradient(to top, rgba(22, 15, 46, 0.96) 0%, rgba(22, 15, 46, 0) 100%);
+      pointer-events: none;
+    }
+
+    .status-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .tag-new {
+      background: linear-gradient(135deg, #ff5ea8 0%, #ff9d26 100%);
+      color: #fff;
+      border: 2px solid #ffe89e;
+    }
+
+    .tag-live {
+      background: linear-gradient(135deg, #28c76f 0%, #1ea87a 100%);
+      color: #fff;
+      border: 2px solid #b8ffd6;
+    }
+
+    .game-body {
+      padding: 0 16px 22px;
+      position: relative;
+      min-width: 0;
+    }
+
+    .game-header {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      margin-top: -42px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .game-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      border: 3px solid rgba(255, 232, 148, 0.85);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      flex-shrink: 0;
+      object-fit: cover;
+      background: #1a1138;
+    }
+
+    .game-title-wrap {
+      padding-bottom: 4px;
+      min-width: 0;
+    }
+
+    .game-title-wrap h2 {
+      font-size: clamp(1.38rem, 4.4vw, 1.78rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .game-subtitle {
+      font-size: 0.88rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .game-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e9e2ff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Swipeable Screenshots Gallery */
+    .shots-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 229, 127, 0.35) transparent;
+    }
+
+    .shots-row::-webkit-scrollbar { height: 6px; }
+    .shots-row::-webkit-scrollbar-thumb {
+      background: rgba(255, 229, 127, 0.35);
+      border-radius: 99px;
+    }
+
+    .shot-thumb {
+      flex: 0 0 132px;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      scroll-snap-align: start;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      background: #120b28;
+    }
+
+    .shot-thumb:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .shot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .shot-thumb { flex: 0 0 165px; }
+      .game-body { padding: 0 28px 28px; }
+      .game-icon { width: 96px; height: 96px; border-radius: 26px; }
+      .game-header { margin-top: -48px; }
+    }
+
+    /* Glossy Play Store CTA Button */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 24px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      background: linear-gradient(180deg, #38dc7c 0%, #1fb35d 100%);
+      border: 2px solid #bdfcd7;
+      box-shadow: 0 6px 0 #126b37, 0 14px 28px rgba(31, 179, 93, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-play:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #126b37, 0 18px 32px rgba(31, 179, 93, 0.45);
+    }
+
+    .btn-play:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #126b37;
+    }
+
+    .btn-play.pink {
+      background: linear-gradient(180deg, #ff68b2 0%, #e03c92 100%);
+      border-color: #ffe89e;
+      box-shadow: 0 6px 0 #8a1d57, 0 14px 28px rgba(255, 94, 168, 0.35);
+    }
+
+    .btn-play.pink:hover {
+      box-shadow: 0 8px 0 #8a1d57, 0 18px 32px rgba(255, 94, 168, 0.45);
+    }
+
+    .btn-play.amber {
+      background: linear-gradient(180deg, #ffa933 0%, #e57a14 100%);
+      border-color: #fff0b3;
+      box-shadow: 0 6px 0 #8f4607, 0 14px 28px rgba(255, 169, 51, 0.35);
+    }
+
+    .btn-play.amber:hover {
+      box-shadow: 0 8px 0 #8f4607, 0 18px 32px rgba(255, 169, 51, 0.45);
+    }
+
+    @media (min-width: 560px) {
+      .btn-play { width: auto; min-width: 280px; }
+    }
+
+    /* --- CONNECT & FOOTER --- */
+    .connect-card {
+      margin-top: 34px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 26px 22px;
+      text-align: center;
+    }
+
+    .connect-card h3 {
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .connect-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-social:hover {
+      background: rgba(255, 255, 255, 0.17);
+      transform: translateY(-2px);
+    }
+
     footer {
       text-align: center;
-      margin-top: 40px;
-      color: #64748b;
-      font-size: 0.9rem;
+      margin-top: 36px;
+      color: rgba(200, 191, 232, 0.72);
+      font-size: 0.85rem;
     }
-    footer a { color: #3b82f6; text-decoration: none; margin: 0 10px; }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--sky);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover { text-decoration: underline; }
+
+    /* --- LIGHTBOX FOR SCREENSHOTS --- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 4, 22, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-height: 88vh;
+      max-width: 92vw;
+      border-radius: 22px;
+      border: 3px solid rgba(255, 232, 148, 0.7);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    }
+
+    .lightbox-hint {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>Gara Studio</h1>
-      <p class="sub">Cozy, tactile, and joyful mobile puzzle games crafted with care.</p>
+  <div class="container">
+
+    <!-- HERO HEADER -->
+    <header class="hero">
+      <div class="studio-badge">
+        <span class="studio-dot"></span>
+        Indie Mobile Game Studio • Indonesia
+      </div>
+      <h1>GARA STUDIO</h1>
+      <p class="tagline">
+        Cozy, tactile, and joyfully polished casual puzzle games — handcrafted for silky 60 FPS play on Android. Free &amp; offline-friendly!
+      </p>
+
+      <nav class="quick-nav" aria-label="Jump to games">
+        <a class="quick-pill" href="#orbit-pop">
+          <img src="assets/orbit_icon.png" alt="Orbit Pop" />
+          Orbit Pop!
+        </a>
+        <a class="quick-pill" href="#mosaic-flow">
+          <img src="assets/mosaic_icon.png" alt="Mosaic Flow" />
+          Mosaic Flow!
+        </a>
+        <a class="quick-pill" href="#sushi-pop">
+          <img src="assets/sushi_icon.png" alt="Sushi Pop Merge" />
+          Sushi Pop! Merge
+        </a>
+      </nav>
+
+      <div class="stats-bar">
+        <div class="stat-box">
+          <div class="stat-num">3 Games</div>
+          <div class="stat-lbl">Play Store Titles</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">60 FPS</div>
+          <div class="stat-lbl">Smooth Physics</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100% Free</div>
+          <div class="stat-lbl">Play Offline</div>
+        </div>
+      </div>
     </header>
 
-    <div class="card">
-      <h2>Sushi Pop! Merge</h2>
-      <p>Drop, bounce, and merge adorable 3D sushi, kawaii cats, planets, and jelly slimes in a juicy physics puzzle with Fever x2 mode.</p>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.garastudio.sushipopmerge" target="_blank" rel="noopener">Get it on Google Play</a>
-    </div>
+    <!-- GAMES SHOWCASE -->
+    <main class="games-stack">
 
-    <div class="card">
-      <h2>Mosaic Flow! — Cozy Pixel Pop</h2>
-      <p>Coming soon! Launch Paint-Cube Bots onto a tactile conveyor belt and pop colorful ceramic pixel mosaics with relaxing ASMR sounds.</p>
-    </div>
+      <!-- GAME 1: ORBIT POP! -->
+      <article class="game-card" id="orbit-pop">
+        <div class="game-banner-wrap">
+          <img class="game-banner" src="assets/orbit_feature.jpg" alt="Orbit Pop! - 360 Cosmic Gravity Merge Feature Banner" />
+          <div class="game-banner-fade"></div>
+          <span class="status-tag tag-new">New Release</span>
+        </div>
+        <div class="game-body">
+          <div class="game-header">
+            <img class="game-icon" src="assets/orbit_icon.png" alt="Orbit Pop! App Icon" />
+            <div class="game-title-wrap">
+              <h2>Orbit Pop! — 360° Cosmic Merge</h2>
+              <div class="game-subtitle">Radial Gravity Physics Puzzle</div>
+            </div>
+          </div>
+
+          <p class="game-desc">
+            A fresh 360° twist on Suika merge! Drag anywhere around the glowing ring to shoot kawaii jelly planets toward the Star Core, trigger Starlight Fever 2×, and unlock 4 worlds with unique orb skins &amp; stereo music.
+          </p>
+
+          <div class="chips">
+            <span class="chip">360° Aim &amp; Shoot</span>
+            <span class="chip">10 Planet Tiers</span>
+            <span class="chip">4 Themes + BGM</span>
+            <span class="chip">Magnet • Pulse • Swap</span>
+          </div>
+
+          <div class="shots-row" aria-label="Orbit Pop screenshots">
+            <div class="shot-thumb"><img src="assets/orbit_shot_1.jpg" alt="Orbit Pop 360 Aiming" loading="lazy" /></div>
+            <div class="shot-thumb"><img src="assets/orbit_shot_2.jpg" alt="Orbit Pop Cotton Candy Theme" loading="lazy" /></div>
+            <div class="shot-thumb"><img src="assets/orbit_shot_3.jpg" alt="Orbit Pop Emerald Aurora Theme" loading="lazy" /></div>
+            <div class="shot-thumb"><img src="assets/orbit_shot_4.jpg" alt="Orbit Pop Golden Eclipse Theme" loading="lazy" /></div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn-play pink" href="https://play.google.com/store/apps/details?id=com.garastudio.orbitpop" target="_blank" rel="noopener noreferrer">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1zm12.3 12.4l-3.1-3.1v-.2l3.1-3.1.1.1 3.6 2.1c1 .6 1 1.6 0 2.1l-3.6 2.1-.1 0zM4.9 21.8l9.9-5.7-2.6-2.6-7.3 8.3zm0-19.6l7.3 8.3 2.6-2.6-9.9-5.7z"/></svg>
+              Get Orbit Pop! on Google Play
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- GAME 2: MOSAIC FLOW! -->
+      <article class="game-card" id="mosaic-flow">
+        <div class="game-banner-wrap">
+          <img class="game-banner" src="assets/mosaic_feature.jpg" alt="Mosaic Flow! - Cozy Pixel Pop Feature Banner" />
+          <div class="game-banner-fade"></div>
+          <span class="status-tag tag-live">Live on Play Store</span>
+        </div>
+        <div class="game-body">
+          <div class="game-header">
+            <img class="game-icon" src="assets/mosaic_icon.png" alt="Mosaic Flow! App Icon" />
+            <div class="game-title-wrap">
+              <h2>Mosaic Flow! — Cozy Pixel Pop</h2>
+              <div class="game-subtitle">Tactile Conveyor ASMR Puzzle</div>
+            </div>
+          </div>
+
+          <p class="game-desc">
+            Launch adorable Paint-Cube Bots onto a cozy conveyor belt and pop colorful pixel mosaics with crisp ASMR sounds! Collect Craft Scrapbook art and unlock 5 handcrafted material themes.
+          </p>
+
+          <div class="chips">
+            <span class="chip">Cozy Paper-Craft Art</span>
+            <span class="chip">Satisfying ASMR Pops</span>
+            <span class="chip">5 Material Themes</span>
+            <span class="chip">Play Offline</span>
+          </div>
+
+          <div class="shots-row" aria-label="Mosaic Flow screenshots">
+            <div class="shot-thumb"><img src="assets/mosaic_shot_1.jpg" alt="Mosaic Flow Paper Craft" loading="lazy" /></div>
+            <div class="shot-thumb"><img src="assets/mosaic_shot_2.jpg" alt="Mosaic Flow Mochi Cat" loading="lazy" /></div>
+            <div class="shot-thumb"><img src="assets/mosaic_shot_3.jpg" alt="Mosaic Flow Matcha Ceramic" loading="lazy" /></div>
+            <div class="shot-thumb"><img src="assets/mosaic_shot_4.jpg" alt="Mosaic Flow Midnight Neon" loading="lazy" /></div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.garastudio.mosaicflow" target="_blank" rel="noopener noreferrer">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1zm12.3 12.4l-3.1-3.1v-.2l3.1-3.1.1.1 3.6 2.1c1 .6 1 1.6 0 2.1l-3.6 2.1-.1 0zM4.9 21.8l9.9-5.7-2.6-2.6-7.3 8.3zm0-19.6l7.3 8.3 2.6-2.6-9.9-5.7z"/></svg>
+              Get Mosaic Flow! on Google Play
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- GAME 3: SUSHI POP! MERGE -->
+      <article class="game-card" id="sushi-pop">
+        <div class="game-banner-wrap">
+          <img class="game-banner" src="assets/sushi_feature.jpg" alt="Sushi Pop! Merge Feature Banner" />
+          <div class="game-banner-fade"></div>
+          <span class="status-tag tag-live">Live on Play Store</span>
+        </div>
+        <div class="game-body">
+          <div class="game-header">
+            <img class="game-icon" src="assets/sushi_icon.png" alt="Sushi Pop! Merge App Icon" />
+            <div class="game-title-wrap">
+              <h2>Sushi Pop! Merge</h2>
+              <div class="game-subtitle">Juicy 3D Physics Merge Puzzle</div>
+            </div>
+          </div>
+
+          <p class="game-desc">
+            Drop, bounce, and merge adorable sushi, kawaii cats, cosmic planets, and bouncy jelly slimes! Chain combos to activate Fever ×2 mode and aim for the legendary Golden King Sushi.
+          </p>
+
+          <div class="chips">
+            <span class="chip">Juicy 3D Physics</span>
+            <span class="chip">Fever ×2 Mode</span>
+            <span class="chip">4 Kawaii Skin Packs</span>
+            <span class="chip">Bomb • Shake • Evolve</span>
+          </div>
+
+          <div class="shots-row" aria-label="Sushi Pop Merge screenshots">
+            <div class="shot-thumb"><img src="assets/sushi_shot_1.jpg" alt="Sushi Pop Merge Gameplay" loading="lazy" /></div>
+            <div class="shot-thumb"><img src="assets/sushi_shot_2.jpg" alt="Sushi Pop Merge Fever Mode" loading="lazy" /></div>
+            <div class="shot-thumb"><img src="assets/sushi_shot_3.jpg" alt="Sushi Pop Kawaii Cats" loading="lazy" /></div>
+            <div class="shot-thumb"><img src="assets/sushi_shot_4.jpg" alt="Sushi Pop Cosmic Planets" loading="lazy" /></div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn-play amber" href="https://play.google.com/store/apps/details?id=com.garastudio.sushipopmerge" target="_blank" rel="noopener noreferrer">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1zm12.3 12.4l-3.1-3.1v-.2l3.1-3.1.1.1 3.6 2.1c1 .6 1 1.6 0 2.1l-3.6 2.1-.1 0zM4.9 21.8l9.9-5.7-2.6-2.6-7.3 8.3zm0-19.6l7.3 8.3 2.6-2.6-9.9-5.7z"/></svg>
+              Get Sushi Pop! Merge on Google Play
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- CONNECT / SUPPORT -->
+    <section class="connect-card">
+      <h3>Follow &amp; Contact Gara Studio</h3>
+      <p>Have feedback, bug reports, or new game ideas? We'd love to hear from you!</p>
+      <div class="social-row">
+        <a class="btn-social" href="https://play.google.com/store/apps/details?id=com.garastudio.sushipopmerge" target="_blank" rel="noopener noreferrer">
+          ▶ Google Play Store
+        </a>
+        <a class="btn-social" href="mailto:frayudaanggara61@gmail.com">
+          ✉ frayudaanggara61@gmail.com
+        </a>
+        <a class="btn-social" href="/privacy_policy.html">
+          🛡 Privacy Policy
+        </a>
+      </div>
+    </section>
 
     <footer>
-      <p>&copy; 2026 Gara Studio</p>
-      <p style="margin-top: 8px;">
+      <p>&copy; 2026 Gara Studio. Crafted with love in Indonesia.</p>
+      <div class="footer-links">
         <a href="/privacy_policy.html">Privacy Policy</a>
         <a href="/app-ads.txt">app-ads.txt</a>
-      </p>
+        <a href="mailto:frayudaanggara61@gmail.com">Support</a>
+      </div>
     </footer>
   </div>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <img id="lightbox-img" src="" alt="Full gameplay screenshot" />
+    <div class="lightbox-hint">Tap anywhere to close</div>
+  </div>
+
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.shot-thumb img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') lb.classList.remove('open');
+    });
+  </script>
 </body>
 </html>
